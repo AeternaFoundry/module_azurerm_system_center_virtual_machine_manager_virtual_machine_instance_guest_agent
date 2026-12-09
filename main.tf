@@ -10,5 +10,14 @@ resource "azurerm_system_center_virtual_machine_manager_virtual_machine_instance
   scoped_resource_id  = each.value.scoped_resource_id
   username            = each.value.username
   provisioning_action = each.value.provisioning_action
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
